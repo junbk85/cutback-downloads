@@ -45,6 +45,8 @@ class AndroidTvChannelManager @Inject constructor(
         val lastEngagementTime: Long
     )
 
+    @Volatile private var logoRefreshed = false
+
     fun isSupported(): Boolean = try {
         context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
     } catch (_: Exception) {
@@ -65,7 +67,15 @@ class AndroidTvChannelManager @Inject constructor(
                     arrayOf(TvContractCompat.Channels._ID),
                     null, null, null
                 )
-                cursor?.use { if (it.moveToFirst()) return@runCatching stored }
+                val exists = cursor?.use { it.moveToFirst() } == true
+                if (exists) {
+                    // Prism: an update can change the app's icon, so refresh the row's logo once per start.
+                    if (!logoRefreshed) {
+                        logoRefreshed = true
+                        writeChannelLogo(stored)
+                    }
+                    return@runCatching stored
+                }
                 Log.d(TAG, "Stored channel $stored gone; recreating")
                 prefs.clearChannelId()
             }

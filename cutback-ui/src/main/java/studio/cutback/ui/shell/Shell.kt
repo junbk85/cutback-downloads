@@ -249,7 +249,7 @@ fun BoxScope.SettingsPage(app: App, s: LiveSnapshot) {
     Head("Settings", "Demo", s); Start(app, "hide")
     Column(Modifier.at(140, 110).width(1300.dp)) {
         T("Demo settings", 48, weight = FontWeight.Bold)
-        T("This is the demo with sample channels. Playlists, guides and accounts are set up in the full CUTBACK app.", 24, Modifier.padding(top = 8.dp, bottom = 34.dp), color = Ink.Soft, lines = 2)
+        T("This is the demo with sample channels. Playlists, guides and accounts are set up in the full Prism app.", 24, Modifier.padding(top = 8.dp, bottom = 34.dp), color = Ink.Soft, lines = 2)
         Btn("hide", if (app.prefs.hideScores) "Sports scores: hidden" else "Sports scores: visible", Icons.Eye) { app.prefs.flipScores() }
         Spacer(Modifier.height(18.dp))
         Btn("videos", "Open your own videos", Icons.Play) { app.go(Route.Videos()) }

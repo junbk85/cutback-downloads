@@ -1,6 +1,6 @@
-# CUTBACK development build
+# Prism (formerly CUTBACK) development build
 
-CUTBACK's Live TV screens on the open source Nuvio + IPTV engine (GPL-3.0).
+Prism (formerly CUTBACK)'s Live TV screens on the open source Nuvio + IPTV engine (GPL-3.0).
 
 | Module | What it is |
 |---|---|

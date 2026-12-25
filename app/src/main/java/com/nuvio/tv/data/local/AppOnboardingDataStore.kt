@@ -27,7 +27,7 @@ class AppOnboardingDataStore @Inject constructor(
     private val hasSeenAuthQrOnFirstLaunchKey = booleanPreferencesKey("has_seen_auth_qr_on_first_launch")
 
     val hasSeenAuthQrOnFirstLaunch: Flow<Boolean> = dataStore.data.map { prefs ->
-        prefs[hasSeenAuthQrOnFirstLaunchKey] ?: true // CUTBACK has no accounts, so it never opens on a sign-in page
+        prefs[hasSeenAuthQrOnFirstLaunchKey] ?: false // CUTBACK offers Nuvio sign-in once; "Continue without account" skips it
     }
 
     suspend fun setHasSeenAuthQrOnFirstLaunch(value: Boolean) {

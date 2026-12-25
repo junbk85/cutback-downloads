@@ -237,6 +237,10 @@ class AccountViewModel @Inject constructor(
         }
     }
 
+    fun skipSignIn() {
+        viewModelScope.launch { authManager.skipSignIn() }
+    }
+
     fun loadLinkedDevices() {
         viewModelScope.launch {
             syncRepository.getLinkedDevices().fold(

@@ -27,3 +27,9 @@ Source for the CUTBACK-Dev.apk on the main branch. Modified from Nuvio + IPTV in
 Afterwards `aapt2 optimize -c en` was run and the x86 and 32-bit libraries removed before alignment and signing.
 The upstream GitHub workflows are kept in `upstream-github-workflows`.
 Extra lines used in `local.properties`: DOVI_NATIVE_ENABLED=true, DOVI_EXTRACTOR_HOOK_READY=true, DOVI_ENABLE_REAL_LINK=true, DOVI_LIBDOVI_PREBUILT_ROOT=DV7/libdovi
+
+## Nuvio account
+
+Sign-in uses Nuvio's own service. Put its public client settings in `local.properties` (`NUVIO_SUPABASE_URL`, `NUVIO_SUPABASE_ANON_KEY`,
+`NUVIO_SUPABASE_FALLBACK_URL`, `AVATAR_PUBLIC_BASE_URL`); the server publishes them at `/.well-known/nuvio`. Without them sign-in fails.
+

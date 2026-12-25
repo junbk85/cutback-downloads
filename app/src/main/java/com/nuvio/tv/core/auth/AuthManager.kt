@@ -274,6 +274,20 @@ class AuthManager @Inject constructor(
         accountLocalDataResetService.clearAfterSignOut()
     }
 
+    /**
+     * CUTBACK: "Continue without account". Drops a half-finished sign-in but keeps what is saved on
+     * this TV; signOut() would erase playlists and favorites that are already here.
+     */
+    suspend fun skipSignIn() {
+        if (_authState.value is AuthState.FullAccount) return
+        sessionValidator.reset()
+        authSessionNoticeDataStore.markNuvioExplicitLogout()
+        runCatching { auth.clearSession() }.onFailure { Log.w(TAG, "Could not clear unfinished sign-in", it) }
+        cachedEffectiveUserId = null
+        cachedEffectiveUserSourceUserId = null
+        _authState.value = AuthState.SignedOut
+    }
+
     suspend fun prepareForServerSwitch(): Result<Unit> {
         val hadSession = auth.currentSessionOrNull() != null || _authState.value is AuthState.FullAccount
         sessionValidator.reset()

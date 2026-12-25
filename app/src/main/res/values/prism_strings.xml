@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prism_tmdb_key_title">Your TMDB key</string>
+    <string name="prism_tmdb_key_subtitle">Brings in real posters, backgrounds and cast photos. Free from themoviedb.org.</string>
+    <string name="prism_tmdb_key_missing">Not set</string>
+    <string name="prism_tmdb_key_dialog">Type the API key from your TMDB account, then restart CUTBACK. It stays on this device.</string>
+    <string name="prism_tmdb_key_hint">API key</string>
+</resources>
